@@ -1,0 +1,21 @@
+flowchart TD
+    C[Clients / Browsers] --> E[Edge: CDN / WAF / Load Balancer]
+    E --> A1[Spring Boot Instance A]
+    E --> A2[Spring Boot Instance B]
+    E --> AN[Spring Boot Instance N]
+    A1 --> R[(Redis Cluster)]
+    A2 --> R
+    AN --> R
+    A1 --> DB[(Sharded URL Mapping Store)]
+    A2 --> DB
+    AN --> DB
+    A1 --> ID[ID Block Allocator]
+    A2 --> ID
+    AN --> ID
+    A1 --> K[Kafka - Async Events]
+    A2 --> K
+    AN --> K
+    K --> ANALYTICS[Analytics / Reporting Store]
+    MON[Metrics / Logs / Traces] -. observes .-> A1
+    MON -. observes .-> A2
+    MON -. observes .-> AN

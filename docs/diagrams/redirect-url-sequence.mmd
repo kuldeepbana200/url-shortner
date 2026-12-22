@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    actor Browser
+    participant Edge as Load Balancer
+    participant API as Spring Boot API
+    participant Redis
+    participant DB as URL Database
+    participant Kafka
+    Browser->>Edge: GET /{shortCode}
+    Edge->>API: Forward request
+    API->>Redis: GET mapping:{shortCode}
+    alt Cache hit
+        Redis-->>API: Original URL
+    else Cache miss
+        Redis-->>API: Miss
+        API->>DB: SELECT by shortCode
+        DB-->>API: Original URL
+        API->>Redis: SET mapping with TTL
+    end
+    API-->>Browser: 302 Location: original URL
+    API-)Kafka: Publish click event asynchronously

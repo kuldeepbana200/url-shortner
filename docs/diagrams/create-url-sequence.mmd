@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    actor Client
+    participant API as Spring Boot API
+    participant ID as ID Block Allocator
+    participant DB as URL Database
+    participant Redis
+    Client->>API: POST /api/v1/urls
+    API->>API: Validate and normalise request
+    API->>ID: Get next locally leased ID
+    ID-->>API: Unique numeric ID
+    API->>API: Encode ID as Base62 shortCode
+    API->>DB: Insert mapping (shortCode UNIQUE)
+    DB-->>API: Insert committed
+    API->>Redis: Optional cache warm-up
+    API-->>Client: 201 Created + short URL
