@@ -1,6 +1,15 @@
 spring:
   application:
     name: url-shortener
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:postgresql://localhost:5432/urlshortener
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  flyway:
+    enabled: true
 
 server:
   port: 8080
@@ -23,3 +32,7 @@ info:
     name: URL Shortener
     description: Learning-focused, scalable URL shortener
     java-version: 21
+
+app:
+  id-generator:
+    block-size: 10000
